@@ -5,7 +5,7 @@ export default function Footer() {
         <a href="mailto:ezzeddinpratama04@gmail.com" className="button-primary">Get in touch</a>
       </div>
       <div className="footer-bottom"><a href="/" className="wordmark">ezzeddin.</a><p>Software. Systems. A little curiosity.</p>
-        <div><a href="https://www.linkedin.com/in/mohammad-ezzeddin-pratama/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="/CV ATS 2025 Mohammad Ezzeddin Pratama.pdf" target="_blank" rel="noopener noreferrer">Resume</a><a href="#main-content">Back to top</a></div>
+        <div><a href="https://www.linkedin.com/in/mohammad-ezzeddin-pratama/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="/CV Mohammad Ezzeddin Pratama - Accenture Graduate Analyst.pdf" target="_blank" rel="noopener noreferrer">Resume</a><a href="#main-content">Back to top</a></div>
       </div>
     </div>
   </footer>
