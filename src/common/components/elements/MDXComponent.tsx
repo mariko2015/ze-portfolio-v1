@@ -23,25 +23,60 @@ const MDXComponent = ({ children }: MarkdownRendererProps) => {
     <ReactMarkdown
       remarkPlugins={[remarkGfm]}
       components={{
-        a: props => (
-          <a className="cursor-pointer text-teal-600 hover:text-teal-400 hover:underline" target="_blank" rel="noopener noreferrer" {...props} />
-        ),
-        p: props => <p {...props} className="my-4 font-sans" />,
-        h2: props => <h2 className="font-sans text-xl font-medium dark:text-neutral-300" {...props} />,
-        h3: props => <h3 className="pt-4 text-[18px] font-medium leading-snug dark:text-neutral-300" {...props} />,
-        ul: props => <ul className="list-disc space-y-3 pb-5 pl-10 font-sans" {...props} />,
-        ol: props => <ol className="list-decimal space-y-3 pb-5 pl-10 font-sans" {...props} />,
-        pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
-        img: ({ node, ...props }) => <img {...props} loading="lazy" decoding="async" className="my-6 h-auto max-w-full rounded-lg" />,
-        blockquote: props => (
-          <blockquote
-            className="text-md rounded-lg border-l-[5px] border-neutral-700 border-l-cyan-500 bg-neutral-100 py-3 pl-6 text-cyan-800 dark:bg-neutral-800 dark:text-cyan-200"
+        a: (props) => (
+          <a
+            className="cursor-pointer font-medium text-[var(--blue)] underline-offset-4 hover:underline"
+            target="_blank"
+            rel="noopener noreferrer"
             {...props}
           />
         ),
-        table: props => <Table {...props} />,
-        th: props => <th className="border px-3 py-1 text-left dark:border-neutral-600">{props.children}</th>,
-        td: props => <td className="border px-3  py-1 dark:border-neutral-600">{props.children}</td>
+        p: (props) => <p {...props} className="my-4 font-sans" />,
+        h2: (props) => (
+          <h2
+            className="pt-4 font-sans text-2xl font-semibold tracking-tight text-[var(--ink)]"
+            {...props}
+          />
+        ),
+        h3: (props) => (
+          <h3
+            className="pt-4 text-lg font-semibold leading-snug text-[var(--ink)]"
+            {...props}
+          />
+        ),
+        ul: (props) => (
+          <ul className="list-disc space-y-2.5 pb-5 pl-7 font-sans" {...props} />
+        ),
+        ol: (props) => (
+          <ol className="list-decimal space-y-2.5 pb-5 pl-7 font-sans" {...props} />
+        ),
+        pre: ({ children }) => <CodeBlock>{children}</CodeBlock>,
+        img: ({ node: _node, alt, ...props }) => (
+          <img
+            {...props}
+            alt={alt ?? ''}
+            loading="lazy"
+            decoding="async"
+            className="my-6 h-auto max-w-full rounded-xl border border-[var(--line)]"
+          />
+        ),
+        blockquote: (props) => (
+          <blockquote
+            className="text-md my-5 rounded-xl border-l-4 border-l-[var(--blue)] bg-[var(--canvas)] py-3.5 pl-5 pr-4 text-[var(--ink)]"
+            {...props}
+          />
+        ),
+        table: (props) => <Table {...props} />,
+        th: (props) => (
+          <th className="border border-[var(--line)] bg-[var(--canvas)] px-3 py-2 text-left font-semibold">
+            {props.children}
+          </th>
+        ),
+        td: (props) => (
+          <td className="border border-[var(--line)] px-3 py-2">
+            {props.children}
+          </td>
+        ),
       }}
     >
       {children}

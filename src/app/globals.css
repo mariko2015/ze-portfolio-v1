@@ -88,10 +88,11 @@
 body {
   overflow-x: clip;
   height: 100%;
-  background-size: contain;
-  background-position: center;
-  background-repeat: no-repeat;
-  background-color: white;
+  background-color: var(--surface, #fff);
+}
+
+html.dark body {
+  background-color: var(--surface, #161617);
 }
 
 .article-markdown :not(pre) > code {
@@ -105,7 +106,7 @@ body {
 .article-markdown pre code { white-space: pre; }
 .article-markdown .table-container { overflow-x: auto; }
 
-:focus-visible { outline: 2px solid #0d9488; outline-offset: 4px; }
+:focus-visible { outline: 2px solid #0071e3; outline-offset: 4px; }
 
 @media (prefers-reduced-motion: reduce) {
   html, body { scroll-behavior: auto; }
@@ -113,12 +114,6 @@ body {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
-  }
-}
-
-@media (prefers-color-scheme: light) {
-  body {
-    background: linear-gradient(white, #f0f0f0);
   }
 }
 
@@ -132,7 +127,7 @@ body::-webkit-scrollbar-thumb {
 }
 
 .dark .dark\:bg-black {
-  background: 0 0 0 0;
+  background-color: #000;
 }
 
 .fade-in-out {

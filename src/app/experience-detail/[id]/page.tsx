@@ -8,9 +8,18 @@ export function generateStaticParams() {
   return cards.map(card => ({ id: card.title }))
 }
 
+function safeDecode(value: string): string {
+  try {
+    return decodeURIComponent(value)
+  } catch {
+    return value
+  }
+}
+
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { id } = await params
-  const card = cards.find(item => item.title === id)
+  const decodedId = safeDecode(id)
+  const card = cards.find(item => item.title === decodedId)
   if (!card) return { title: 'Project not found', robots: { index: false } }
   return {
     title: card.title, description: card.description,
@@ -19,5 +28,5 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 export default async function ProjectDetail({ params }: Props) {
-  return <CardDetail id={(await params).id} />
+  return <CardDetail id={safeDecode((await params).id)} />
 }

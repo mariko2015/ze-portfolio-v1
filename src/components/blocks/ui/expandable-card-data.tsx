@@ -112,7 +112,7 @@ export const cards = [
         <p>ConsumerIQ helps consumer product founders validate market demand before investing in inventory, packaging, or advertising. Built by team SINGKONG, it earned 1st Place in the Featherless AI Track at Bright Data&apos;s Web Data UNLOCKED Hackathon, an international competition with 2,310 participants and 766 teams.</p>
         <p>My primary responsibility was implementing the data acquisition pipeline using Bright Data. I connected web data collection with backend processing and the ConsumerIQ dashboard, helping turn raw market signals into actionable insights for founders.</p>
         <p>The team combined product definition, dashboard development, a multi-model AI pipeline, infrastructure, and data insight design to deliver an end-to-end market validation experience.</p>
-        <a href="https://lnkd.in/gmAQdwSD" target="_blank" rel="noopener noreferrer" className="text-teal-700 underline dark:text-teal-300">View hackathon results</a>
+        <a href="https://lnkd.in/gmAQdwSD" target="_blank" rel="noopener noreferrer" className="font-medium text-[var(--blue)] underline hover:opacity-80">View hackathon results</a>
       </div>
     ),
   },

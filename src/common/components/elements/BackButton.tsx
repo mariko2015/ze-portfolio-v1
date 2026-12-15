@@ -2,11 +2,24 @@
 
 import Link from 'next/link'
 import { useRouter } from 'next/navigation'
-
-import { FiArrowLeft as BackButtonIcon } from 'react-icons/fi'
+import { ArrowLeft } from 'lucide-react'
 
 type BackButtonProps = {
   url?: string
+}
+
+function BackButtonContent() {
+  return (
+    <>
+      <ArrowLeft
+        size={16}
+        data-testid="back-icon"
+        className="transition-transform duration-200 group-hover:-translate-x-1"
+        aria-hidden="true"
+      />
+      <span>Back</span>
+    </>
+  )
 }
 
 export default function BackButton({ url }: BackButtonProps) {
@@ -21,29 +34,23 @@ export default function BackButton({ url }: BackButtonProps) {
   }
 
   const className =
-    'flex gap-2 w-max hover:gap-3 items-center pb-5 transition-all duration-300 font-medium text-neutral-600 dark:text-neutral-400 cursor-pointer'
-
-  const BackButtonChildComponent = () => {
-    return (
-      <>
-        <BackButtonIcon size={18} data-testid="back-icon" />
-        <span>Back</span>
-      </>
-    )
-  }
+    'group inline-flex w-max items-center gap-2 pb-5 text-sm font-medium text-[var(--blue)] transition-opacity hover:opacity-80 cursor-pointer'
 
   return (
     <div className="w-fit">
       {url ? (
-        <Link data-testid="back-button-url" href={url} passHref>
-          <div className={className}>
-            <BackButtonChildComponent />
-          </div>
+        <Link data-testid="back-button-url" href={url} className={className}>
+          <BackButtonContent />
         </Link>
       ) : (
-        <div data-testid="back-button" className={className} onClick={handleOnClick}>
-          <BackButtonChildComponent />
-        </div>
+        <button
+          type="button"
+          data-testid="back-button"
+          className={className}
+          onClick={handleOnClick}
+        >
+          <BackButtonContent />
+        </button>
       )}
     </div>
   )

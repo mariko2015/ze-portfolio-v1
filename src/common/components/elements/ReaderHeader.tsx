@@ -1,3 +1,4 @@
+import { Calendar, Clock, MessageSquare } from 'lucide-react'
 import { formatDate } from '@/common/helpers'
 
 interface ReaderHeaderProps {
@@ -7,13 +8,39 @@ interface ReaderHeaderProps {
   published_at?: string
 }
 
-export default function ReaderHeader({ title, comments_count = 0, reading_time_minutes = 1, published_at }: ReaderHeaderProps) {
-  return <header className="mb-8 border-b border-dashed border-neutral-300 pb-6 dark:border-neutral-700">
-    <h1 className="text-3xl font-semibold leading-tight text-neutral-900 sm:text-4xl dark:text-neutral-100">{title}</h1>
-    <div className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-neutral-600 dark:text-neutral-400">
-      {published_at && <time dateTime={published_at}>{formatDate(published_at)}</time>}
-      <span>{reading_time_minutes} min read</span>
-      <a href="#comments" className="hover:underline">{comments_count} comment{comments_count === 1 ? '' : 's'}</a>
-    </div>
-  </header>
+export default function ReaderHeader({
+  title,
+  comments_count = 0,
+  reading_time_minutes = 1,
+  published_at,
+}: ReaderHeaderProps) {
+  return (
+    <header className="hero-stagger-1 mb-9 border-b border-[var(--line)] pb-7">
+      <h1 className="text-3xl font-semibold leading-tight tracking-tight text-[var(--ink)] sm:text-5xl">
+        {title}
+      </h1>
+      <div className="mt-5 flex flex-wrap items-center gap-2.5 text-xs font-medium text-[var(--muted)] sm:text-sm">
+        {published_at && (
+          <time
+            dateTime={published_at}
+            className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--canvas)] px-3 py-1"
+          >
+            <Calendar className="h-3.5 w-3.5 text-[var(--blue)]" aria-hidden="true" />
+            {formatDate(published_at)}
+          </time>
+        )}
+        <span className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--canvas)] px-3 py-1">
+          <Clock className="h-3.5 w-3.5 text-[var(--blue)]" aria-hidden="true" />
+          {reading_time_minutes} min read
+        </span>
+        <a
+          href="#comments"
+          className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--canvas)] px-3 py-1 transition-colors hover:border-[var(--blue)]/40 hover:text-[var(--blue)]"
+        >
+          <MessageSquare className="h-3.5 w-3.5 text-[var(--blue)]" aria-hidden="true" />
+          {comments_count} comment{comments_count === 1 ? '' : 's'}
+        </a>
+      </div>
+    </header>
+  )
 }

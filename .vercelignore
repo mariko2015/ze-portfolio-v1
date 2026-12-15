@@ -1,0 +1,12 @@
+.git
+.next
+node_modules
+.npm-cache
+.qa
+.vercel
+.env*
+*.tsbuildinfo
+.agents
+.codex
+.aws
+certificates
