@@ -1,5 +1,5 @@
 import Link from 'next/link'
-import { ArrowUpRight, ArrowUp } from 'lucide-react'
+import { ArrowUp, ArrowUpRight } from 'lucide-react'
 import { RevealOnScroll } from '@/components/motion/MotionPrimitives'
 
 export default function Footer() {
@@ -34,7 +34,7 @@ export default function Footer() {
               <ArrowUpRight className="h-3.5 w-3.5 opacity-70" aria-hidden="true" />
             </a>
             <a
-              href="/CV ATS 2025 Mohammad Ezzeddin Pratama.pdf"
+              href="/CV Mohammad Ezzeddin Pratama - Accenture Graduate Analyst.pdf"
               target="_blank"
               rel="noopener noreferrer"
               className="inline-flex items-center gap-1"
